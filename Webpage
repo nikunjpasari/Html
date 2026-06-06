@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💌 Something Special Just For You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff6b9d;
+            --deep: #d4006f;
+            --text: #7b1f5c;
+            --subtext: #c06080;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body { width: 100%; height: 100%; overflow: hidden; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(140deg, #ffd6e7, #fff0f5, #fce4ff, #ffe4f0);
+            background-size: 400% 400%;
+            animation: bgShift 14s ease infinite;
+        }
+
+        @keyframes bgShift {
+            0%   { background-position: 0%   50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0%   50%; }
+        }
+
+        /* ─── FLOATING HEARTS ─────────────────────────────── */
+        #heartsBg {
+            position: fixed; inset: 0;
+            pointer-events: none; z-index: 0;
+        }
+
+        .fh {
+            position: absolute; bottom: -60px;
+            animation: riseUp linear infinite; opacity: 0;
+            user-select: none;
+        }
+
+        @keyframes riseUp {
+            0%   { transform: translateY(0)      scale(1);   opacity: 0;   }
+            10%  { opacity: .75; }
+            85%  { opacity: .55; }
+            100% { transform: translateY(-110vh) scale(.65); opacity: 0;   }
+        }
+
+        /* ─── SCREENS ─────────────────────────────────────── */
+        .screen {
+            position: fixed; inset: 0;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            z-index: 1; padding: 1.5rem;
+            transition: opacity .75s cubic-bezier(.4,0,.2,1),
+                        transform .75s cubic-bezier(.4,0,.2,1);
+        }
+
+        .screen.out {
+            opacity: 0; pointer-events: none;
+            transform: scale(.93) translateY(-12px);
+        }
+
+        /* ─── SCREEN 1 ────────────────────────────────────── */
+        #s1 { text-align: center; }
+
+        .s1-icon {
+            font-size: 5.5rem; display: block;
+            animation: bob 3s ease-in-out infinite;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 12px 22px rgba(255,107,157,.35));
+        }
+
+        @keyframes bob {
+            0%,100% { transform: translateY(0)   rotate(-4deg); }
+            50%      { transform: translateY(-18px) rotate(4deg); }
+        }
+
+        .s1-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.3rem, 7vw, 4.2rem);
+            color: var(--text); line-height: 1.25;
+            margin-bottom: .8rem;
+            text-shadow: 2px 4px 14px rgba(139,26,76,.12);
+        }
+
+        .s1-sub {
+            color: var(--subtext); font-size: 1rem;
+            letter-spacing: .5px; margin-bottom: 2.8rem;
+        }
+
+        .pulse-wrap { position: relative; display: inline-block; }
+
+        .pulse-wrap::before {
+            content: '';
+            position: absolute; inset: -12px;
+            border: 2.5px solid rgba(233,30,140,.45);
+            border-radius: 70px;
+            animation: pulseRing 2.4s ease-out infinite;
+        }
+
+        @keyframes pulseRing {
+            0%   { transform: scale(.92); opacity: .8; }
+            100% { transform: scale(1.35); opacity: 0; }
+        }
+
+        .open-btn {
+            position: relative;
+            background: linear-gradient(135deg, #ff6b9d, #e91e8c);
+            color: #fff; border: none;
+            padding: 1.1rem 3.2rem; border-radius: 60px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem; cursor: pointer;
+            box-shadow: 0 8px 32px rgba(233,30,140,.45);
+            transition: all .3s ease; overflow: hidden;
+            letter-spacing: .4px;
+        }
+
+        .open-btn::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,.25), transparent 55%);
+        }
+
+        .open-btn:hover {
+            transform: translateY(-5px) scale(1.07);
+            box-shadow: 0 18px 46px rgba(233,30,140,.55);
+        }
+
+        /* ─── SCREEN 2 ────────────────────────────────────── */
+        .card {
+            background: rgba(255,255,255,.88);
+            backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+            border-radius: 34px;
+            padding: 3rem 2.8rem;
+            text-align: center;
+            max-width: 460px; width: 100%;
+            box-shadow: 0 28px 65px rgba(233,30,140,.17), 0 4px 20px rgba(0,0,0,.05);
+            border: 1.5px solid rgba(255,107,157,.28);
+        }
+
+        .emoji-row {
+            font-size: 2.5rem; display: block;
+            margin-bottom: 1.3rem;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%,100% { transform: rotate(-5deg) scale(1);    }
+            50%      { transform: rotate(5deg)  scale(1.06); }
+        }
+
+        .q-line {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.1rem, 6vw, 3.1rem);
+            color: var(--text); display: block;
+            line-height: 1.25;
+        }
+
+        .q-line.accent { color: var(--deep); margin-bottom: .4rem; }
+
+        .q-sub {
+            color: var(--subtext); font-size: .92rem;
+            margin: .5rem 0 2.4rem;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff6b9d, #e91e8c);
+            color: #fff; border: none;
+            padding: 1rem 3rem; border-radius: 60px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.65rem; cursor: pointer;
+            box-shadow: 0 6px 22px rgba(233,30,140,.42);
+            transition: all .3s ease;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 36px rgba(233,30,140,.55);
+        }
+
+        /* ─── NO BUTTON (runs away!) ──────────────────────── */
+        #noBtn {
+            position: fixed; display: none;
+            background: rgba(238,238,238,.7);
+            color: #b8b8b8; border: 1.5px solid #e2e2e2;
+            padding: .6rem 1.9rem; border-radius: 60px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: .95rem; font-weight: 600;
+            cursor: default; user-select: none;
+            white-space: nowrap;
+            z-index: 9999;
+            transition: left .13s cubic-bezier(.25,.46,.45,.94),
+                        top  .13s cubic-bezier(.25,.46,.45,.94);
+            pointer-events: all;
+        }
+
+        /* ─── SCREEN 3 ────────────────────────────────────── */
+        #s3 { text-align: center; }
+
+        .s3-emoji {
+            font-size: 5.5rem; display: block;
+            animation: party .45s ease-in-out infinite alternate;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes party {
+            from { transform: scale(1)    rotate(-12deg); }
+            to   { transform: scale(1.18) rotate(12deg);  }
+        }
+
+        .s3-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3.2rem, 9vw, 5.2rem);
+            color: var(--text); margin-bottom: .8rem;
+            text-shadow: 2px 4px 14px rgba(139,26,76,.14);
+        }
+
+        .s3-sub {
+            color: var(--subtext); font-size: 1.08rem;
+            line-height: 1.9; margin-bottom: 1.6rem;
+        }
+
+        .s3-icons {
+            font-size: 2.8rem; display: block;
+            animation: bob 2s ease-in-out infinite;
+        }
+
+        /* ─── CONFETTI ────────────────────────────────────── */
+        .conf {
+            position: fixed; top: -20px;
+            pointer-events: none; z-index: 9998;
+            border-radius: 3px;
+            animation: confFall linear forwards;
+        }
+
+        @keyframes confFall {
+            to { transform: translateY(112vh) rotate(900deg); opacity: 0; }
+        }
+
+        /* ─── SPARKLES ────────────────────────────────────── */
+        .sp {
+            position: fixed; pointer-events: none;
+            z-index: 9997;
+            animation: spPop 1s ease-out forwards;
+        }
+
+        @keyframes spPop {
+            0%   { opacity: 0; transform: scale(0); }
+            40%  { opacity: 1; transform: scale(1.5); }
+            100% { opacity: 0; transform: scale(.3) translateY(-22px); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="heartsBg"></div>
+
+<!-- ══════════════ SCREEN 1 ══════════════ -->
+<div class="screen" id="s1">
+    <span class="s1-icon">💌</span>
+    <h1 class="s1-title">I made something<br>just for you...</h1>
+    <p class="s1-sub">✨ Something from the heart ✨</p>
+    <div class="pulse-wrap">
+        <button class="open-btn" id="openBtn">Open it 🎁</button>
+    </div>
+</div>
+
+<!-- ══════════════ SCREEN 2 ══════════════ -->
+<div class="screen out" id="s2">
+    <div class="card">
+        <span class="emoji-row">🌹 &nbsp;💕&nbsp; 🌟</span>
+        <span class="q-line">Will you go on a</span>
+        <span class="q-line accent">date with me? 🥺</span>
+        <p class="q-sub">I promise it'll be the most magical night ✨</p>
+        <button class="yes-btn" id="yesBtn">Yes, of course! 💕</button>
+    </div>
+</div>
+
+<!-- ══════ NO BUTTON (fixed, flees the cursor) ══════ -->
+<button id="noBtn">No 😔</button>
+
+<!-- ══════════════ SCREEN 3 ══════════════ -->
+<div class="screen out" id="s3">
+    <span class="s3-emoji">🥳</span>
+    <h2 class="s3-title">Yaaaay!! 🎉</h2>
+    <p class="s3-sub">I'm SO excited!! 💕<br>Can't wait to take you out! 🌹</p>
+    <span class="s3-icons">💖 &nbsp;🎊&nbsp; 💖</span>
+</div>
+
+<script>
+/* ─────────────────────────────────────────
+   FLOATING HEARTS
+───────────────────────────────────────── */
+const hBg   = document.getElementById('heartsBg');
+const ICONS  = ['❤️','💕','💖','💗','🩷','🌸','🌺','🌹','✨','⭐','🌼'];
+
+function spawnFloat() {
+    const el   = document.createElement('div');
+    el.className = 'fh';
+    el.textContent = ICONS[Math.floor(Math.random() * ICONS.length)];
+    el.style.fontSize = (Math.random() * 1.3 + .7).toFixed(1) + 'rem';
+    el.style.left     = (Math.random() * 100) + '%';
+    const dur   = (Math.random() * 7 + 7).toFixed(1);
+    const delay = (Math.random() * 4).toFixed(1);
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay   = delay + 's';
+    hBg.appendChild(el);
+    setTimeout(() => el.remove(), (parseFloat(dur) + parseFloat(delay) + 1) * 1000);
+}
+
+for (let i = 0; i < 14; i++) setTimeout(spawnFloat, i * 200);
+setInterval(spawnFloat, 800);
+
+/* ─────────────────────────────────────────
+   SCREEN TRANSITIONS
+───────────────────────────────────────── */
+const s1     = document.getElementById('s1');
+const s2     = document.getElementById('s2');
+const s3     = document.getElementById('s3');
+const yesBtn = document.getElementById('yesBtn');
+const noBtn  = document.getElementById('noBtn');
+
+document.getElementById('openBtn').addEventListener('click', () => {
+    s1.classList.add('out');
+    s2.classList.remove('out');
+    spawnSparkles(12);
+    setTimeout(initNoBtn, 950);   // wait for transition + layout settle
+});
+
+yesBtn.addEventListener('click', () => {
+    noBtn.style.display = 'none';
+    s2.classList.add('out');
+    s3.classList.remove('out');
+    spawnSparkles(22);
+    setTimeout(launchConfetti, 120);
+});
+
+/* ─────────────────────────────────────────
+   NO BUTTON  —  runs away!
+───────────────────────────────────────── */
+function initNoBtn() {
+    noBtn.style.display = 'block';
+    const r   = yesBtn.getBoundingClientRect();
+    const nbW = noBtn.offsetWidth;
+    const nbH = noBtn.offsetHeight;
+    // Appear centred directly below the Yes button
+    const initX = r.left + (r.width  - nbW) / 2;
+    const initY = r.bottom + 18;
+    noBtn.style.left = clamp(initX, 20, window.innerWidth  - nbW - 20) + 'px';
+    noBtn.style.top  = clamp(initY, 20, window.innerHeight - nbH - 20) + 'px';
+}
+
+function flee(e) {
+    const nbW  = noBtn.offsetWidth;
+    const nbH  = noBtn.offsetHeight;
+    const pad  = 60;
+    const maxX = window.innerWidth  - nbW - pad;
+    const maxY = window.innerHeight - nbH - pad;
+
+    const cx = e.clientX ?? (e.touches?.[0]?.clientX ?? window.innerWidth  / 2);
+    const cy = e.clientY ?? (e.touches?.[0]?.clientY ?? window.innerHeight / 2);
+
+    // Pick the candidate farthest from the cursor
+    let bx = pad, by = pad, bd = 0;
+    for (let i = 0; i < 20; i++) {
+        const rx = pad + Math.random() * (maxX - pad);
+        const ry = pad + Math.random() * (maxY - pad);
+        const d  = Math.hypot(rx - cx, ry - cy);
+        if (d > bd) { bd = d; bx = rx; by = ry; }
+    }
+    noBtn.style.left = bx + 'px';
+    noBtn.style.top  = by + 'px';
+}
+
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+noBtn.addEventListener('mouseover', flee);
+noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); flee(e); }, { passive: false });
+
+/* ─────────────────────────────────────────
+   SPARKLES
+───────────────────────────────────────── */
+const SPARKS = ['✨','⭐','💫','🌟','🩷','💕','🌸'];
+
+function spawnSparkles(n) {
+    for (let i = 0; i < n; i++) {
+        setTimeout(() => {
+            const el = document.createElement('div');
+            el.className = 'sp';
+            el.textContent = SPARKS[Math.floor(Math.random() * SPARKS.length)];
+            el.style.fontSize = (Math.random() * 1.3 + .9) + 'rem';
+            el.style.left = (Math.random() * 85 + 7) + 'vw';
+            el.style.top  = (Math.random() * 75 + 10) + 'vh';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1200);
+        }, i * 65);
+    }
+}
+
+/* ─────────────────────────────────────────
+   CONFETTI
+───────────────────────────────────────── */
+const COLORS = ['#ff6b9d','#ffd700','#ff4466','#a855f7','#3b82f6',
+                '#10b981','#f97316','#ec4899','#fbbf24','#f472b6'];
+
+function launchConfetti() {
+    for (let i = 0; i < 180; i++) {
+        setTimeout(() => {
+            const el = document.createElement('div');
+            el.className = 'conf';
+            el.style.left            = (Math.random() * 100) + 'vw';
+            el.style.width           = (Math.random() * 10 + 5) + 'px';
+            el.style.height          = (Math.random() * 10 + 5) + 'px';
+            el.style.backgroundColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+            el.style.borderRadius    = Math.random() > .5 ? '50%' : '3px';
+            el.style.animationDuration  = (Math.random() * 2.5 + 2) + 's';
+            el.style.animationDelay     = (Math.random() * 2)   + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 6000);
+        }, i * 12);
+    }
+}
+</script>
+</body>
+</html>
